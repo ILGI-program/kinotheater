@@ -1,0 +1,23 @@
+{%extends 'core/base.html'%}
+{%block title%}home{%endblock%}
+{%block content%}
+    <div class="container">
+    <div class="d-flex flex-wrap justify-content-center gap-1">
+    {%for movie in movies%}
+    <div class="card" style="width: 14rem;">
+        <a href="{%url 'detail_film' film_id=movie.id%}" class="text-decoration-none text-dark">
+        <img src="{{movie.poster.url}}" class="card-img-top" alt="...">
+        <div class="card-body">
+            <h5 class="card-title">{{movie.title}}</h5>
+            <p class="card-text">
+                {%for genre in movie.genres.all%}
+                    {{genre.name}}{%if not forloop.last%},{%endif%}
+                {%endfor%}
+            </p>
+        </div>
+        </a>
+    </div>
+    {%endfor%}
+    </div>
+    </div>
+{%endblock%}

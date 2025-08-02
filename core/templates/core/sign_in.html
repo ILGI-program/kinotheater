@@ -1,0 +1,12 @@
+{%extends 'core/base.html'%}
+{%load static%}
+{%block title%}Sing_in{%endblock%}
+{%block content%}
+<h1 class="text-center">Вход</h1>
+<form method="post" class="d-flex flex-column sing_in" action="">
+    {%csrf_token%}
+    <input class="form-control" placeholder="Введите e-mail пользователя" name="email" type="email">
+    <input class="form-control" placeholder="Введите пароль" type="password" name="password" id="">
+    <button class="btn btn-outline-primary" type="submit">Войти</button>
+</form>
+{%endblock%}

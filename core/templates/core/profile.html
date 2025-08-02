@@ -1,0 +1,20 @@
+{%extends 'core/base.html'%}
+{%load static%}
+{%block title%}Profile{%endblock%}
+{%block content%}
+<div class="container">
+    <div class="d-flex mt-5 gap-5">
+        <img class="w-25" src="{{request.user.avatar.url}}" alt="">
+        <div>
+            <p class="username">Имя пользователья: {{request.user.username}}</p>
+            <p class="name">Настоящие имя и фамилия пользователя: {{request.user.first_name}} {{request.user.last_name}}</p>
+            <p class="list_movies">Любимые фильмы:</p>
+            {%for movie in movies%}
+                <a class="movie_url" href="{%url 'detail_film' film_id=movie.id%}">{{movie.title}}</a>{%if not forloop.last%},{%endif%}
+            {%endfor%}
+        </div>
+    </div>
+</div>
+
+
+{%endblock%}

@@ -1,0 +1,65 @@
+.film-container{
+    display: flex;
+    gap: 10rem;
+    margin-top: 5rem;
+}
+.title{
+    font-weight: bold;
+}
+.release_date{
+    margin-top: 1rem;
+}
+.release{
+    font-weight: bold;
+    font-size: 20px;
+}
+.durat{
+    font-weight: bold;
+    font-size: 20px;
+}
+.genre-title{
+    font-weight: bold;
+}
+.poster{
+    border-radius: 3%;
+}
+.descrip-title{
+    font-weight: bold;
+}
+.directors{
+    font-weight: bold;
+}
+.actors{
+    font-weight: bold;
+}
+.video_film{
+    width: 100%;
+}
+.sing_up{
+    width: 20rem;
+    margin: 5rem auto;
+    gap: 8px;
+}
+.sing_in{
+    width: 20rem;
+    margin: 5rem auto;
+    gap: 8px;
+}
+.username{
+    font-weight: bold;
+    font-size: 20px;
+}
+.name{
+    font-weight: bold;
+    font-size: 20px;
+}
+.list_movies{
+    font-weight: bold;
+    font-size: 20px; 
+}
+.movie_url{
+    font-weight: bold;
+    font-size: 20px;
+    color: black;
+    text-decoration: none;
+}

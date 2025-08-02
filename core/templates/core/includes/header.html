@@ -1,0 +1,17 @@
+<div class="container">
+    <header class="d-flex justify-content-center py-3">
+        <ul class="nav nav-pills">
+            <li class="nav-item"><a href="{%url 'home'%}" class="nav-link active" aria-current="page">Главная</a></li>
+            <li class="nav-item"><a href="#" class="nav-link">Актёры</a></li>
+            <li class="nav-item"><a href="#" class="nav-link">Режисёры</a></li>
+            <li class="nav-item"><a href="#" class="nav-link">Жанры</a></li>
+            {%if not request.user.is_authenticated%}
+            <li class="nav-item"><a href="{%url 'sign_up'%}" class="nav-link">Зарегестрироваться</a></li>
+            <li class="nav-item"><a href="{%url 'sign_in'%}" class="nav-link">Войти</a></li>
+            {%else%}
+            <li class="nav-item"><a href="{%url 'sign_out'%}" class="nav-link">Выйти</a></li>
+            <li class="nav-item"><a href="{%url 'profile'%}" class="nav-link">Профиль</a></li>
+            {%endif%}
+        </ul>
+    </header>
+</div>

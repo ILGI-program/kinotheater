@@ -1,0 +1,50 @@
+{%extends 'core/base.html'%}
+{%load static%}
+{%block title%}{{film.title}}{%endblock%}
+{%block content%}
+<div class="container">
+<div class="film-container">
+    <div>
+    <img src="{{film.poster.url}}" alt="" class="poster">
+    <p class="release_date"><span class="release">Дата релиза:</span> {{film.release_date}}</p>
+    <p class="duration"><span class="durat">Продолжительность:</span> {{film.duration}} мин.</p>
+    {%for stat in "**********"%}
+    {%if forloop.counter <= film.rating%}
+    <img style="width: 16px;" src="{%static 'kinofilm\icons\icons8-звезда-32.png'%}" alt="">
+    {%else%}
+    <img style="filter: grayscale(1); width: 16px;" src="{%static 'kinofilm\icons\icons8-звезда-32.png'%}" alt="">
+    {%endif%}
+    {%endfor%}
+    </div>
+    <div class="d-flex flex-column">
+        <div>
+        <h1 class="title">
+        {{film.title}}
+        </h1>
+        <p class="genres">
+            <span class="genre-title">Жанр:</span>
+            {%for genre in film.genres.all%}
+                {{genre.name}}{%if not forloop.last%},{%endif%}
+            {%endfor%}
+        </p>
+        <p class="description">
+            <span class="descrip-title">Описание:</span>
+            {{film.description}}
+        </p>
+        <p><span class="directors">Рижессёры:</span>
+            {%for direct in film.directors.all%}
+            {{direct.name}}{%if not forloop.last%},{%endif%}
+            {%endfor%}
+        </p>
+        <p><span class="actors">Актёры:</span>
+            {%for act in film.actors.all%}
+            {{act.name}}{%if not forloop.last%},{%endif%}
+            {%endfor%}</p>
+        </div>
+        {%if film.video != Null%}
+        <video class="video_film" src="{{film.video.url}}" controls></video>
+        {%endif%}
+    </div>
+</div>
+</div>
+{%endblock%}

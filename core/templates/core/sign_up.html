@@ -1,0 +1,14 @@
+{%extends 'core/base.html'%}
+{%load static%}
+{%block title%}Sing_up{%endblock%}
+{%block content%}
+<h1 class="text-center">Регистрация</h1>
+<form method="post" class="d-flex flex-column sing_up" action="">
+    {%csrf_token%}
+    <input class="form-control" placeholder="Введите имя пользователя" name="username" type="text">
+    <input class="form-control" placeholder="Введите e-mail пользователя" name="email" type="email">
+    <input class="form-control" placeholder="Введите пароль" type="password" name="password" id="">
+    <input class="form-control" placeholder="Подтвердите пароль" type="password" name="double_password" id="">
+    <button class="btn btn-outline-primary" type="submit">Зарегестрироваться</button>
+</form>
+{%endblock%}
